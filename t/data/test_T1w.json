@@ -1,0 +1,6 @@
+{
+    "Modality": "MR",
+    "MagneticFieldStrength": 3,
+    "RepetitionTime": 2.0,
+    "EchoTime": 0.003
+}

@@ -1,0 +1,14 @@
+{
+    "Modality": "MR",
+    "MagneticFieldStrength": 3,
+    "Manufacturer": "Test Scanner",
+    "RepetitionTime": 2.0,
+    "EchoTime": 0.003,
+    "FlipAngle": 9,
+    "SliceThickness": 1.0,
+    "ImageType": ["ORIGINAL", "PRIMARY", "MPR"],
+    "TestNested": {
+        "Sequence": "MPRAGE",
+        "Version": 1
+    }
+}
