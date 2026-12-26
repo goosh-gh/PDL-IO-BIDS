@@ -1034,4 +1034,15 @@ Value of a 3-D image at world coordinates, by trilinear interpolation.
 Dies outside the volume between the centres of the outermost voxels; up to 1e-4 of a voxel is
 taken as a rounding error.
 
+=head1 AUTHOR
+
+goosh_cpan E<lt>goosh@cpan.orgE<gt>
+
+=head1 COPYRIGHT AND LICENSE
+
+Copyright (c) 2026 by goosh_cpan.
+
+This is free software; you can redistribute it and/or modify it under the same terms as the
+Perl 5 programming language system itself. See the file F<LICENSE>.
+
 =cut

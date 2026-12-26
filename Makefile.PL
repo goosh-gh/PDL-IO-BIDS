@@ -32,6 +32,7 @@ WriteMakefile(
 
     ABSTRACT => 'Read BIDS NIfTI images and JSON sidecars into PDL',
     AUTHOR   => 'goosh_cpan <goosh@cpan.org>',
+    LICENSE  => 'perl_5',
 
     META_MERGE => {
         'meta-spec' => { version => 2 },

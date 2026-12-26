@@ -300,7 +300,8 @@ The module reads **NIfTI-1 images and BIDS JSON sidecars**. It does not write fi
 
 ## License
 
-See the `LICENSE` file in this distribution.
+Copyright (c) 2026 by goosh_cpan. This is free software; you can redistribute it and/or
+modify it under the same terms as the Perl 5 programming language system itself. See LICENSE.
 
 ## Author
 
