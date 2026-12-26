@@ -46,8 +46,4 @@ WriteMakefile(
     },
 
     MIN_PERL_VERSION => '5.20.0',
-
-    clean => {
-        FILES => 't/data/*.nii t/data/*.nii.gz',
-    },
 );

@@ -223,7 +223,7 @@ The module requires Perl and PDL, plus the standard/library modules declared by 
 
 ## Testing
 
-The distribution currently contains 23 test files and 285 tests covering:
+The distribution currently contains 24 test files and 302 tests covering:
 
 - NIfTI reading
 - datatype handling
@@ -251,7 +251,7 @@ A successful run ends with:
 
 ```text
 All tests successful.
-Files=23, Tests=285
+Files=24, Tests=302
 Result: PASS
 ```
 

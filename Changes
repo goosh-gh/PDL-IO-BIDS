@@ -1,0 +1,15 @@
+Revision history for PDL::IO::BIDS
+
+0.02  2026-12-26
+    - value_at_world: the nearest voxel. The voxel position was truncated, so that rounding
+      errors could give the value of the voxel next to it.
+    - value_at_world_linear: no longer dies at the centre of an outermost voxel because of
+      rounding errors.
+    - Makefile.PL: make clean no longer deletes the images in t/data.
+    - The functions are registered for help and apropos of the PDL shell (PDL 2.105 or
+      later), with a description of each. Makefile.PL uses PDL::Core::Dev, so PDL is also
+      needed to configure.
+    - t/23_world_rounding.t, t/pdldoc.t.
+
+0.01
+    - First version.

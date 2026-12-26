@@ -8,7 +8,7 @@ use PDL;
 use JSON::PP qw(decode_json);
 use File::Basename qw(basename);
 
-our $VERSION = '0.01';
+our $VERSION = '0.02';
 
 our @EXPORT_OK = qw(
     read_bids
@@ -800,11 +800,9 @@ sub value_at_world {
 
     my $v = world_to_voxel($img, $x, $y, $z);
 
-    my $i = $v->at(0);
-    my $j = $v->at(1);
-    my $k = $v->at(2);
-
-    return voxel_value_at($img, int($i), int($j), int($k));
+    # The nearest voxel. int() would take the voxel before it when rounding
+    # errors give 1.9999999999999998 for 2.
+    return voxel_value_at($img, voxel_index($img, $v->list)->list);
 }
 
 # ----------------------------------------------------------------------
@@ -823,6 +821,14 @@ sub value_at_world_linear {
     my $fz = $v->at(2);
 
     my ($nx, $ny, $nz) = _dims3($img);
+
+    # Rounding errors must not put the centre of an outermost voxel outside:
+    # up to 1e-4 of a voxel is moved back to the edge.
+    for ([\$fx, $nx - 1], [\$fy, $ny - 1], [\$fz, $nz - 1]) {
+        my ($f, $last) = @$_;
+        $$f = 0     if $$f < 0     && $$f > -1e-4;
+        $$f = $last if $$f > $last && $$f < $last + 1e-4;
+    }
 
     die "value_at_world_linear(): world coordinate is outside image\n"
         if $fx < 0 || $fy < 0 || $fz < 0
@@ -1014,8 +1020,8 @@ Value of a 3-D image at world coordinates, without interpolation.
 
     my $value = value_at_world($img, $x, $y, $z);
 
-The voxel position is truncated toward 0, not rounded to the nearest voxel. Dies if the truncated
-position is outside the image.
+The value of the nearest voxel. Dies outside the image, whose edge is half a voxel beyond the
+centres of the outermost voxels.
 
 =head2 value_at_world_linear
 
@@ -1025,6 +1031,7 @@ Value of a 3-D image at world coordinates, by trilinear interpolation.
 
     my $value = value_at_world_linear($img, $x, $y, $z);
 
-Dies outside the volume between the centres of the outermost voxels.
+Dies outside the volume between the centres of the outermost voxels; up to 1e-4 of a voxel is
+taken as a rounding error.
 
 =cut
