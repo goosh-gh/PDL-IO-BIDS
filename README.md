@@ -1,6 +1,6 @@
 # PDL::IO::BIDS
 
-BIDS-aware NIfTI-1 image I/O for Perl Data Language (PDL).
+BIDS-aware NIfTI-1 image reader for Perl Data Language (PDL).
 
 `PDL::IO::BIDS` reads a NIfTI-1 image and, when available, its BIDS JSON sidecar, returning a PDL object containing both image data and metadata.
 
@@ -30,17 +30,17 @@ print $hdr->{RepetitionTime}, "\n";
 
 If a JSON sidecar exists, its values are imported into the PDL header. Nested JSON objects and arrays are retained as Perl data structures.
 
-## Relationship to PDL::IO::NifTI
+## Relationship to PDL::IO::Nifti
 
 The distinction is intentional:
 
-- **`PDL::IO::NifTI`** deals primarily with the NIfTI file format.
+- **`PDL::IO::Nifti`** deals primarily with the NIfTI file format.
 - **`PDL::IO::BIDS`** deals with a BIDS-aware image: NIfTI image + BIDS JSON sidecar + BIDS-related file metadata.
 
 Conceptually:
 
 ```text
-PDL::IO::NifTI
+PDL::IO::Nifti
     NIfTI image
         │
         ├── dimensions
@@ -56,7 +56,7 @@ PDL::IO::NifTI
         PDL::IO::BIDS
 ```
 
-The module is therefore deliberately named `PDL::IO::BIDS`, rather than `PDL::IO::NifTI_BIDS`. BIDS is broader than MRI/NIfTI and can also describe EEG, MEG, iEEG, PET, and other data types; the general name leaves room for future extensions.
+The module is therefore deliberately named `PDL::IO::BIDS`, rather than `PDL::IO::NifTI_BIDS`. BIDS is broader than MRI/NIfTI and can also describe EEG, MEG, iEEG, PET, and other data types.
 
 ## Current functionality
 
@@ -223,7 +223,7 @@ The module requires Perl and PDL, plus the standard/library modules declared by 
 
 ## Testing
 
-The distribution currently contains 22 test files and 283 tests covering:
+The distribution currently contains 23 test files and 285 tests covering:
 
 - NIfTI reading
 - datatype handling
@@ -239,6 +239,7 @@ The distribution currently contains 22 test files and 283 tests covering:
 - world-coordinate sampling
 - trilinear interpolation
 - BIDS JSON sidecars
+- a description of every public function for `pdldoc`
 
 Run:
 
@@ -250,7 +251,7 @@ A successful run ends with:
 
 ```text
 All tests successful.
-Files=22, Tests=283
+Files=23, Tests=285
 Result: PASS
 ```
 
@@ -295,11 +296,7 @@ The module is intentionally lightweight. It does not attempt to be a complete BI
 
 ## Status
 
-This project is under active development.
-
-The current implementation focuses on **NIfTI-1 images and BIDS JSON sidecars**. The API may evolve as additional BIDS functionality and compatibility with existing PDL I/O modules are added.
-
-Please run the test suite in the target Perl/PDL environment before using a new version in a production analysis pipeline.
+The module reads **NIfTI-1 images and BIDS JSON sidecars**. It does not write files.
 
 ## License
 

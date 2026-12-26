@@ -910,4 +910,121 @@ JSON sidecar into the PDL header.
 
 The image-to-world affine follows the NIfTI qform/sform definitions.
 
+Nothing is exported by default.
+
+=head1 FUNCTIONS
+
+C<$img> is an image from L</read_bids>. Voxel indices start at 0. Three coordinates are
+given as C<$x, $y, $z> or as an array reference C<[$x, $y, $z]>; world coordinates are in
+the units of the file, mm for BIDS.
+
+=head2 read_bids
+
+=for ref
+
+Read a NIfTI-1 image (.nii, .nii.gz) and its JSON sidecar into an ndarray.
+
+    my $img = read_bids('sub-01_T1w.nii.gz');
+
+The dims are those of the file, C<(x, y, z)> or C<(x, y, z, t)>. The values are scaled
+with C<scl_slope> and C<scl_inter>, unless C<scl_slope> is 0. Data types: uint8, int16,
+int32, float32 and float64, of either byte order. C<.gz> files are read through the
+C<gzip> program.
+
+The header, C<< $img->hdr >>, holds the NIfTI fields (C<dim>, C<pixdim>, C<srow_x>, ...).
+If there is a file of the same name that ends in C<.json>, its keys are added to the
+header; all of them are also in C<< $img->hdr->{_bids} >>.
+
+Dies if the file is not NIfTI-1, is truncated or has another data type.
+
+=head2 affine
+
+=for ref
+
+The 4x4 matrix from voxel to world coordinates.
+
+    my $A = affine($img);
+
+From the sform if C<sform_code> is above 0, else from the qform if C<qform_code> is above
+0, else from the voxel sizes alone. The element of row C<r> and column C<c> is
+C<< $A->at(c, r) >>.
+
+=head2 voxel_to_world
+
+=for ref
+
+World coordinates of a voxel position, as an ndarray (3).
+
+    my $world = voxel_to_world($img, $i, $j, $k);
+
+=head2 world_to_voxel
+
+=for ref
+
+Voxel position of world coordinates, as an ndarray (3), not rounded.
+
+    my $voxel = world_to_voxel($img, $x, $y, $z);
+
+=head2 voxel_in_bounds
+
+=for ref
+
+1 if a voxel position is in the image, else 0.
+
+    my $ok = voxel_in_bounds($img, $i, $j, $k);
+
+In the image means from 0 up to, but not including, the dim of each axis.
+
+=head2 voxel_index
+
+=for ref
+
+A voxel position rounded to the nearest voxel, as an ndarray (3) of type long.
+
+    my $index = voxel_index($img, $i, $j, $k);
+
+Halves are rounded away from 0. The result can be outside the image.
+
+=head2 voxel_value
+
+=for ref
+
+Value of a voxel of a 3-D image.
+
+    my $value = voxel_value($img, $i, $j, $k);
+
+Dies if an index is not an integer or is outside the image.
+
+=head2 voxel_value_at
+
+=for ref
+
+Value of a voxel of a 3-D or 4-D image.
+
+    my $value = voxel_value_at($img, $i, $j, $k);        # 3-D
+    my $value = voxel_value_at($img, $i, $j, $k, $t);    # 4-D
+
+Dies if an index is not an integer or is outside the image.
+
+=head2 value_at_world
+
+=for ref
+
+Value of a 3-D image at world coordinates, without interpolation.
+
+    my $value = value_at_world($img, $x, $y, $z);
+
+The voxel position is truncated toward 0, not rounded to the nearest voxel. Dies if the truncated
+position is outside the image.
+
+=head2 value_at_world_linear
+
+=for ref
+
+Value of a 3-D image at world coordinates, by trilinear interpolation.
+
+    my $value = value_at_world_linear($img, $x, $y, $z);
+
+Dies outside the volume between the centres of the outermost voxels.
+
 =cut
